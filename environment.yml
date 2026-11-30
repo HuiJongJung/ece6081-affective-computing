@@ -18,4 +18,5 @@ dependencies:
       # CPU만 쓸 경우 --index-url 줄을 지우면 된다.
       - --index-url https://download.pytorch.org/whl/cu128
       - torch>=2.7
-# 실험 시작 전 `conda env export --no-builds > environment.lock.yml`로 버전을 고정해 함께 커밋할 것.
+      - python-pptx               # scripts/make_result_deck.py(결과 덱)에만 필요
+# 실제 실험에 쓴 버전은 environment.lock.yml (RTX 5090, torch 2.11.0+cu128).

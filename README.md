@@ -39,6 +39,9 @@ conda activate ece6081
 
 M2 사전학습은 CPU에서 epoch당 약 10초(fold당 60 epoch)라 GPU를 권장한다.
 
+실제 결과(커밋 07bd9e1)를 낸 환경: RTX 5090 1장, Ubuntu 22.04, Python 3.11.18, torch 2.11.0+cu128.
+버전 전체는 `environment.lock.yml`. 9단계 실행 합계 39분 30초 (RQ3 16분 32초, M2 8분 51초, M2 seed 43 10분 3초).
+
 ## 데이터 준비
 
 1. [WESAD 공식 페이지](https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html)에서 `WESAD.zip`(약 2 GB)을 받는다.
@@ -60,6 +63,8 @@ python scripts/run_rq2.py                         # 결과표 ③ RQ2 (저장된
 python scripts/run_rq3.py                         # 결과표 ④ RQ3 (학습 참가자 내부 3-fold로 w* 선택)
 python scripts/run_common.py --model m2 --seed 43 # RQ4 두 번째 구성원 (rq4.bootstrap: true면 --bootstrap 추가)
 python scripts/run_rq4.py                         # 결과표 ⑤ RQ4
+
+python scripts/make_result_deck.py                # 결과 덱 docs/experiment_results.pptx (RQ별 결과 · 답 · 분석)
 ```
 
 | 계획서 결과표 | 파일 |
