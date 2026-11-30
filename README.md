@@ -64,7 +64,16 @@ python scripts/run_rq3.py                         # 결과표 ④ RQ3 (학습 �
 python scripts/run_common.py --model m2 --seed 43 # RQ4 두 번째 구성원 (rq4.bootstrap: true면 --bootstrap 추가)
 python scripts/run_rq4.py                         # 결과표 ⑤ RQ4
 
-python scripts/make_result_deck.py                # 결과 덱 docs/experiment_results.pptx (RQ별 결과 · 답 · 분석)
+
+# 기준 모델(M0)의 RQ1~RQ4 — M2 결과를 덮지 않도록 results/baseline_m0/에 쓴다 (CPU, 1분 안쪽)
+mkdir -p results/baseline_m0/predictions && cp results/predictions/m0_seed42.csv results/baseline_m0/predictions/
+python scripts/make_tables.py  --results-dir results/baseline_m0 --set rq1.model=m0
+python scripts/run_rq2.py --model m0 --results-dir results/baseline_m0
+python scripts/run_rq3.py --model m0 --results-dir results/baseline_m0
+python scripts/run_common.py --model m0 --seed 43 --bootstrap --results-dir results/baseline_m0
+python scripts/run_rq4.py --model m0 --results-dir results/baseline_m0 --set rq4.bootstrap=true
+
+python scripts/make_result_deck.py                # 결과 덱 docs/experiment_results.pptx (M0 vs M2, RQ별 답)
 ```
 
 | 계획서 결과표 | 파일 |

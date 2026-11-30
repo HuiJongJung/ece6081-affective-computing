@@ -1,0 +1,8 @@
+config,macro_f1 (mean ± SD),member disagreement,EDA+BVP better / worse (subjects)
+EDA #1,0.742 ± 0.165,—,13 / 0
+EDA #2,0.756 ± 0.158,—,12 / 0
+EDA + EDA,0.756 ± 0.161,0.033,12 / 0
+BVP #1,0.878 ± 0.097,—,7 / 5
+BVP #2,0.865 ± 0.117,—,7 / 4
+BVP + BVP,0.872 ± 0.114,0.039,7 / 4
+EDA + BVP (prediction fusion),0.873 ± 0.099,0.242,—
