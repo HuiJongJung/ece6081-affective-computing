@@ -147,14 +147,14 @@ def add_text(slide, x, y, w, h, paras, size=12):
                 r.font.size, r.font.bold, r.font.color.rgb = Pt(size), b, BLACK
 
 
-def answer_box(slide, text, y=Y_BODY, h=420000, size=13.5):
+def answer_box(slide, text, y=Y_BODY, h=420000, size=13.5, label='답'):
     lw = 786384
     b = slide.shapes.add_textbox(Emu(X0), Emu(y), Emu(lw), Emu(h))
     b.fill.solid(); b.fill.fore_color.rgb = RGBColor(0xE6, 0xE6, 0xE6)
     b.line.color.rgb = BLACK; b.line.width = Pt(1)
     tf = b.text_frame; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     p = tf.paragraphs[0]; p.alignment = C
-    r = p.add_run(); r.text = '답'
+    r = p.add_run(); r.text = label
     r.font.size, r.font.bold, r.font.color.rgb = Pt(13), True, BLACK
     t = slide.shapes.add_textbox(Emu(X0 + lw + 137160), Emu(y), Emu(W_FULL - lw - 137160), Emu(h))
     tf = t.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -191,6 +191,28 @@ def iw(cell):
     m = re.fullmatch(r'vs EDA (\d+) / (\d+), vs BVP (\d+) / (\d+)', cell)
     return f'{m[1]}/{m[2]} · {m[3]}/{m[4]}'
 
+
+FD = pd.read_csv(f'{R}/scores/fusion_diff.csv')     # 모델 · 참가자별 융합 − 단일 (M0 · M1 · M2)
+DIFF = ['feature_fusion_minus_eda', 'feature_fusion_minus_bvp', 'prediction_fusion_minus_eda', 'prediction_fusion_minus_bvp']
+
+
+def sg(v):
+    return f'{float(v):+.3f}'.replace('-', '−')
+
+
+# ---------- 과제 목표 ----------
+s = new_slide('과제 목표')
+answer_box(s, 'EDA와 BVP를 결합하면 처음 보는 참가자의 스트레스 분류가 좋아지는가? 그 이득은 누구에게, 어떤 조건에서 나타나는가?',
+           h=640080, size=14, label='질문')
+rows = [['과제가 요구하는 것', '이 덱에서 보는 곳'],
+        ['융합이 단일 신호보다 분류를 개선하는가', '공통 실험 · 모델 효과와 융합 효과'],
+        ['이득은 누구에게 나타나는가 (참가자별 개선 · 악화)', 'RQ1 · 참가자별 융합 효과'],
+        ['어떤 조건에서 나타나는가 (신호 품질, 융합 가중치)', 'RQ2 · RQ3'],
+        ['이득이 융합 때문인가, 모델이 둘이라서인가', 'RQ4'],
+        ['기준 모델과 다른 개선 요소를 가진 모델(Advanced Model)을 만들고 그 효과를 검증', '모델 효과와 융합 효과 (M0 · M1 · M2)']]
+add_table(s, rows, X0, Y_BODY + 800000, [6400800, 4690872], row_h=480000, size=12, align=[L, L])
+add_text(s, X0, Y_BODY + 800000 + 480000 * 6 + 150000, W_FULL, 600000, [
+    '안내서 기준: 성능 순위보다 공정한 비교와 해석을 본다. 융합 이득이 없어도 근거를 들어 설명하면 된다.'], size=12)
 
 # ---------- 2장: 과제와 평가 방법 ----------
 s = new_slide('과제와 평가 방법')
@@ -230,17 +252,16 @@ add_text(s, X0, Y_BODY + 620000 * 5 + 150000, W_FULL, 1200000, [
     '설정은 결과를 보기 전에 정한 기본값 그대로 사용.'], size=12)
 
 # ---------- 5장: 요약 ----------
-s = new_slide('결과 요약')
-rows = [['', '질문', '기준 모델 M0 (특징 + LR)', '제안 모델 M2 (JEPA + Linear)'],
-        ['공통', '어느 모델이 나은가', 'BVP 0.878 · 예측 융합 0.873', 'BVP 0.825 · 예측 융합 0.725\n네 조건 모두 M0보다 낮음'],
-        ['RQ1', '융합은 모든 참가자에게 이득인가', '아니다 — BVP 대비 개선 7 · 악화 5명', '아니다 — BVP 대비 개선 6 · 악화 8명'],
-        ['RQ2', 'BVP가 나빠지면?', '융합이 BVP보다 덜 떨어지나\n0 dB에선 EDA 단독보다 낮음', '같은 양상\n(0 dB 예측 융합 0.370 < EDA 0.516)'],
-        ['RQ3', '0.5 : 0.5가 적절한가', '적절 — w*로 바꿔도 0.873 → 0.870', '부적절 — w*로 0.725 → 0.804'],
-        ['RQ4', '융합 이득은 앙상블 효과인가', 'EDA + BVP 0.873 ≈ BVP + BVP 0.872\n→ 앙상블 이상의 이득 없음', 'EDA + BVP 0.725 < BVP + BVP 0.832\n→ 교차 모달이 오히려 손해']]
-add_table(s, rows, X0, Y_BODY, [868680, 2651760, 3749040, 3822192], row_h=600000, size=11,
-          align=[C, L, L, L])
-add_text(s, X0, Y_BODY + 600000 * 6 + 150000, W_FULL, 700000, [
-    ('한 줄 — ', '두 모델 모두 융합이 BVP 단독을 넘지 못한다. 차이는 EDA 성능: EDA가 약한 M2에서만 0.5 가중이 손해다.')], size=12.5)
+s = new_slide('과제 목표에 대한 답')
+rows = [['질문', '답', '근거'],
+        ['융합이 분류를 개선하는가', 'EDA 단독보다는 크게 좋아지지만, BVP 단독보다는 아니다', '예측 융합 − BVP 평균: M0 −0.005, M2 −0.100\n예측 융합 − EDA: M0 +0.132, M2 +0.210'],
+        ['누구에게 이득인가', 'EDA가 BVP만큼 잘 맞는 참가자', '이득과 (EDA − BVP) 순위상관 M0 0.64, M2 0.80\n두 모델 모두 이득: S9 · S10 · S14 · S16'],
+        ['어떤 조건에서', 'BVP가 손상됐을 때. EDA가 약하면 가중치를 BVP 쪽으로', 'BVP 10 dB에서 예측 융합 > BVP: M0 11명, M2 8명\nM2 가중치 조정 0.725 → 0.804'],
+        ['융합 때문인가, 모델 수 때문인가', '두 모델을 합친 것 이상의 이득은 없다', 'M0 EDA + BVP 0.873 ≈ BVP + BVP 0.872\nM2 EDA + BVP 0.725 < BVP + BVP 0.832'],
+        ['제안 모델(M2)의 개선 효과', '확인되지 않음. 네 조건 모두 M0 · M1보다 낮다', '사전학습 효과 (M2 − M1): −0.008 ~ −0.140']]
+add_table(s, rows, X0, Y_BODY, [2468880, 3931920, 4690872], row_h=640080, size=11, align=[L, L, L])
+add_text(s, X0, Y_BODY + 640080 * 6 + 150000, W_FULL, 700000, [
+    ('결론 — ', '깨끗한 손목 신호에서는 BVP 하나로 충분하다. 융합은 BVP가 나빠질 때와 EDA가 강한 참가자에게서만 이득이다.')], size=12.5)
 
 
 # ---------- 4장: 공통 실험 ----------
@@ -259,6 +280,42 @@ add_text(s, RX, Y_BODY, X0 + W_FULL - RX, 3000000, [
     'M0 > M1 > M2: 네 조건 모두 같은 순서.',
     '세 모델 모두 융합이 BVP 단독을 넘지 못함.',
     'M2 EDA는 Stress 누락 47.4%로 가장 많이 틀림.'], size=13)
+
+# ---------- 모델 효과와 융합 효과 ----------
+s = new_slide('모델 효과와 융합 효과 구분')
+answer_box(s, '모델을 바꾼 효과는 모두 음수다. 융합 효과는 EDA 대비 +, BVP 대비 0 이하다.')
+mean = {(r['model'], r['condition']): float(r.iloc[2].split(' ± ')[0]) for _, r in T1.iterrows()}
+rows = [['조건', 'M0', 'M1', 'M2', 'M1 − M0\n(딥러닝 표현)', 'M2 − M1\n(사전학습)']]
+for c in ['eda', 'bvp', 'feature_fusion', 'prediction_fusion']:
+    a, b, d = mean[('M0', c)], mean[('M1', c)], mean[('M2', c)]
+    rows.append([COND_KO[c], f3(a), f3(b), f3(d), sg(b - a), sg(d - b)])
+add_table(s, rows, X0, Y_BODY + 600000, [1280160, 914400, 914400, 914400, 1188720, 1188720], row_h=380000, size=11)
+s.shapes[-1].table.rows[0].height = Emu(480000)
+X2 = X0 + 6400800 + 320040
+rows = [['모델', '특징 융합\n− EDA', '특징 융합\n− BVP', '예측 융합\n− EDA', '예측 융합\n− BVP']]
+for m in ('m0', 'm1', 'm2'):
+    g = FD[FD.model == m][DIFF].mean()
+    rows.append([m.upper()] + [sg(g[k]) for k in DIFF])
+add_table(s, rows, X2, Y_BODY + 600000, [640080] + [914400] * 4, row_h=380000, size=11)
+s.shapes[-1].table.rows[0].height = Emu(480000)
+add_text(s, X0, Y_BODY + 600000 + 480000 + 380000 * 4 + 250000, W_FULL, 900000, [
+    '왼쪽: 모델 효과 (같은 조건에서 모델만 바꿈). 오른쪽: 융합 효과 (같은 모델에서 융합 − 단일, 15명 평균).'], size=12)
+
+# ---------- 참가자별 융합 효과 ----------
+s = new_slide('참가자별 융합 효과 — EDA 대비 · BVP 대비')
+answer_box(s, '두 모델 모두 EDA 대비로는 대부분 +, BVP 대비로는 참가자마다 갈린다.')
+rows = [['참가자', 'M0 (기준)', '', '', '', 'M2 (제안)', '', '', ''],
+        [''] + ['특징 융합\n− EDA', '특징 융합\n− BVP', '예측 융합\n− EDA', '예측 융합\n− BVP'] * 2]
+g0 = FD[FD.model == 'm0'].set_index('subject')
+g2 = FD[FD.model == 'm2'].set_index('subject')
+for sj in SUBJ:
+    rows.append([sj] + [sg(g0.loc[sj, k]) for k in DIFF] + [sg(g2.loc[sj, k]) for k in DIFF])
+rows.append(['평균'] + [sg(g0[k].mean()) for k in DIFF] + [sg(g2[k].mean()) for k in DIFF])
+rows.append(['+ / − (명)'] + [f'{(g0[k] > 0).sum()} / {(g0[k] < 0).sum()}' for k in DIFF]
+            + [f'{(g2[k] > 0).sum()} / {(g2[k] < 0).sum()}' for k in DIFF])
+tbl = add_table(s, rows, X0, Y_BODY + 520000, [1005840] + [1260729] * 8, row_h=195000, size=9, head_rows=2,
+                merges=[(0, 0, 1, 0), (0, 1, 0, 4), (0, 5, 0, 8)])
+tbl.rows[1].height = Emu(330000)
 
 # ---------- 5장: RQ1 ----------
 s = new_slide('RQ1 — 융합은 모든 참가자에게 이득인가')
@@ -334,11 +391,13 @@ add_text(s, X0, Y_BODY + 600000 + 330000 * 9 + 200000, W_FULL, 900000, [
 # ---------- 9장: 종합 ----------
 s = new_slide('종합과 한계')
 add_text(s, X0, Y_BODY, W_FULL, 2600000, [
-    ('모델 — ', '제안 모델 M2는 네 조건 모두 기준 M0보다 낮다.'),
-    ('융합 — ', '두 모델 모두 융합이 BVP 단독을 넘지 못한다. 이득은 EDA가 BVP만큼 되는 일부 참가자에게서만 나온다.'),
-    ('가중치 · 잡음 — ', '0.5 가중은 EDA가 약한 M2에서만 손해. 강한 BVP 잡음에서는 두 모델 모두 융합이 EDA 단독보다 낮다.'),
+    ('융합이 개선하는가 — ', '평균으로는 BVP 단독을 넘지 못한다 (두 모델 모두).'),
+    ('누구에게 — ', 'EDA가 BVP만큼 잘 맞는 참가자에게서만 이득. 오류 중복과는 관계가 없다.'),
+    ('어떤 조건에서 — ', 'BVP가 손상되면 융합이 BVP 단독보다 낫다. 다만 강한 잡음에서는 EDA 단독보다 낮다.'),
+    ('융합 vs 앙상블 — ', '같은 신호 두 모델을 합친 것보다 나은 점이 없다.'),
+    ('제안 모델 — ', 'M2는 네 조건 모두 M0 · M1보다 낮아, 사전학습의 개선 효과는 확인되지 않았다.'),
 ], size=13)
-add_text(s, X0, Y_BODY + 1400000, W_FULL, 2200000, [
+add_text(s, X0, Y_BODY + 1950000, W_FULL, 2200000, [
     ('한계 — ', 'M2 하이퍼파라미터는 미정(TODO) 기본값 그대로 (M2가 낮은 원인일 수 있음, 추정).'),
     ('한계 — ', 'M0 특징은 자체 구현 (EDA 11개 · BVP 9개). seed · 구성원 하나씩, 15명.'),
 ], size=12)
