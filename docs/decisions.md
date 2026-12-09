@@ -21,7 +21,7 @@
 |---|---|
 | 모델 구성 | M0 = 수작업 특징 + LR, M1 = 1D-ResNet + Linear, M2 = ResNet + JEPA 사전학습 + Linear |
 | M0 LR 설정 | C = 1, class_weight = balanced, max_iter = 2000 (고정) |
-| M0 특징 | 자체 구현 (src/features/handcrafted.py). EDA 11개(수준·기울기·SCR 수/진폭 등), BVP 9개(HR, SDNN, RMSSD, pNN50 등) |
+| M0 특징 | 과제 제공 기준 특징: 신호별 mean·std·min·max·median·IQR·slope 7개 (src/features/handcrafted.py, 제공 코드 명세와 동일). 제공 기준 결과와 예측 일치 확인 |
 | 모델 선택 (하이퍼파라미터) | configs/experiments.yaml의 값으로 실험 전에 고정. 내부 검증이나 평가 결과로 탐색하지 않음 |
 | M1 특징 융합 방식 | 두 인코더와 Linear를 함께 학습 (m1.fusion_mode = joint) |
 | M1 · M2 입력 정규화 | 학습 참가자 구간의 모달리티별 평균·표준편차 하나로 z-score (구간별 정규화는 EDA 수준 정보를 지우므로 쓰지 않음) |
@@ -54,4 +54,5 @@
 | RQ4 M0 두 번째 구성원 | (없음) → seed 43 + 학습 참가자 복원 추출 (`--bootstrap`) | LR은 seed만 바꾸면 같은 모델이 나와 다양성이 없음 (안내서 권고). M2는 seed만 그대로 | 예 (M0 RQ 실행과 함께 정함, M0 RQ 결과를 보기 전) |
 | RQ4 교차 신호 쌍 | EDA #1 + BVP #1만 → EDA #1 + BVP #2, EDA #2 + BVP #1 추가 | M2에서 EDA #1 + BVP #1은 JEPA 사전학습 1회를 공유하므로, 같은 신호 쌍처럼 사전학습 2회를 쓰는 교차 쌍으로 학습 예산을 맞춤. 기존 예측 확률만 사용 (재학습 없음) | 예 (보고서 작성 중 추가) |
 | M2 사전학습 자료 | 기록 전체(세 조건 밖 구간 포함) → 세 조건 단일 구간 안으로 제한, M2 공통 실험·RQ2·RQ3·RQ4(seed 43) 재실행 | 안내서의 "그 밖의 라벨은 학습에서 제외" 규칙을 사전학습에도 적용. M0·M1과 구간·분할은 그대로 | 예 (결과 확인 후 수정, 2026-12-09) |
+| M0 특징 | 자체 설계 EDA 11개·BVP 9개 → 과제 제공 기준 특징 7개씩, M0 공통 실험과 M0 RQ1~RQ4 재실행 | 안내서가 제공 기준 모델을 고정하도록 정함. 제공 코드(github.com/bhyungk/ECE6081-CourseProject)를 뒤늦게 확인 | 예 (결과 확인 후 수정, 2026-12-09) |
 | RQ1 상관 분석 | 평균 오류 중복과 사례만 → 15명 Spearman 상관 추가 | 계획서의 "오류 중복이 낮을수록 융합 이득이 큰지" 분석을 수치로 보고 | 예 (보고서 작성 중 추가, 기존 예측만 사용) |

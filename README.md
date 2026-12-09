@@ -7,7 +7,7 @@ WESAD의 손목 EDA(4 Hz)와 BVP(64 Hz)로 스트레스 조건(Stress = 1 / Base
 
 | 모델 | 구성 |
 |---|---|
-| M0 | 수작업 특징 + Logistic Regression (C = 1, balanced, max_iter = 2000 고정) |
+| M0 | 과제 제공 기준 모델: 신호별 통계 7개 특징 + Logistic Regression (C = 1, balanced, max_iter = 2000 고정) |
 | M1 | 1D-ResNet 인코더 + Linear, 라벨로 함께 학습 |
 | M2 | 교차 모달 JEPA로 인코더 사전학습(라벨 미사용) → 인코더 동결 + Linear (제안 모델) |
 
@@ -22,7 +22,7 @@ configs/common.yaml       데이터·구간·평가·M0 설정 (모든 실험 �
 configs/experiments.yaml  M1·M2 학습 설정, RQ1~RQ4 설정 (실험 전에 고정, 탐색하지 않음)
 scripts/                  실행 진입점 (아래 "실행")
 src/data/wesad.py         WESAD 로드, 60초 구간 생성
-src/features/handcrafted.py  M0 EDA·BVP 특징
+src/features/handcrafted.py  M0 EDA·BVP 특징 (과제 제공 시작 코드의 특징 명세)
 src/models/               M0(baseline.py), M1(deep.py), M2(jepa.py), ResNet 인코더(resnet.py)
 src/eval/                 LOSO(loso.py), 지표·오류표(metrics.py), RQ2 잡음(noise.py)
 src/fusion/weights.py     RQ3 가중치 선택
@@ -48,7 +48,9 @@ M2 사전학습은 CPU에서 epoch당 약 10초(fold당 60 epoch)라 GPU를 권�
 실행 스크립트와 단계별 출력은 `logs/`에 있다 (`logs/run_main.sh` → `logs/main.log`, `logs/main/*.log` / `logs/run_m0_rq.sh` → `logs/m0_rq.log` / 합성 데이터 점검 `logs/synth.log`).
 M2 관련 결과(M2 공통 실험, RQ2, RQ3, RQ4의 seed 43)는 사전학습 crop을 세 조건 구간으로 제한한 뒤 다시 돌린 것이다
 (커밋 7b2de04, `logs/rerun_m2_conditions.sh` → `logs/rerun_conditions.log`, `logs/rerun_conditions/*.log`, 합계 약 50분).
-M0·M1 결과와 구간·분할은 첫 실행 그대로이며, 재실행에서 다시 만든 구간 파일도 첫 실행과 같다.
+M1 결과와 구간·분할은 첫 실행 그대로이며, 재실행에서 다시 만든 구간 파일도 첫 실행과 같다.
+M0와 M0 기준 RQ는 과제 제공 기준 특징으로 바꾼 뒤 다시 돌렸다 (커밋 51cc0ae, `logs/rerun_m0_provided.sh` → `logs/rerun_m0_provided.log`).
+513개 구간 2,052개 예측이 제공 저장소(https://github.com/bhyungk/ECE6081-CourseProject)의 `results/baseline/predictions.csv`와 일치한다.
 
 ## 데이터 준비
 
@@ -144,5 +146,5 @@ python scripts/make_tables.py $SYN
 
 ## 외부 코드·도구 사용 범위
 
-- M0 특징은 자체 구현했다. 결측 대체·표준화·로지스틱 회귀·내부 분할은 scikit-learn, 신호 처리는 SciPy·NumPy, 신경망은 PyTorch, 결과 집계는 pandas를 사용했다.
+- M0 특징과 평가 절차는 과제 제공 시작 코드(https://github.com/bhyungk/ECE6081-CourseProject)의 명세를 따라 구현했다. 결측 대체·표준화·로지스틱 회귀·내부 분할은 scikit-learn, 신호 처리는 SciPy·NumPy, 신경망은 PyTorch, 결과 집계는 pandas를 사용했다.
 - Claude(Anthropic)는 팀이 설계한 모델 구조(M0~M2)와 실험 계획에 따라 데이터 처리·학습·평가 코드를 작성하는 데 사용했다.

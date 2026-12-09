@@ -1,0 +1,193 @@
+=== commit 51cc0ae Use the course-provided baseline features for M0 (seven statistics per signal)
+=== m0 시작 19:34:35
+[m0_seed42] fold  1/15 test=S2 train_windows=480 test_windows=33
+[m0_seed42] fold  2/15 test=S3 train_windows=480 test_windows=33
+[m0_seed42] fold  3/15 test=S4 train_windows=480 test_windows=33
+[m0_seed42] fold  4/15 test=S5 train_windows=480 test_windows=33
+[m0_seed42] fold  5/15 test=S6 train_windows=479 test_windows=34
+[m0_seed42] fold  6/15 test=S7 train_windows=478 test_windows=35
+[m0_seed42] fold  7/15 test=S8 train_windows=478 test_windows=35
+[m0_seed42] fold  8/15 test=S9 train_windows=481 test_windows=32
+[m0_seed42] fold  9/15 test=S10 train_windows=478 test_windows=35
+[m0_seed42] fold 10/15 test=S11 train_windows=478 test_windows=35
+[m0_seed42] fold 11/15 test=S13 train_windows=478 test_windows=35
+[m0_seed42] fold 12/15 test=S14 train_windows=478 test_windows=35
+[m0_seed42] fold 13/15 test=S15 train_windows=477 test_windows=36
+[m0_seed42] fold 14/15 test=S16 train_windows=479 test_windows=34
+[m0_seed42] fold 15/15 test=S17 train_windows=478 test_windows=35
+model       run         condition  macro_f1_mean  macro_f1_sd  n_subjects
+   m0 m0_seed42               eda       0.643724     0.214955          15
+   m0 m0_seed42               bvp       0.728138     0.132157          15
+   m0 m0_seed42    feature_fusion       0.782375     0.157720          15
+   m0 m0_seed42 prediction_fusion       0.781896     0.149027          15
+done in 4s -> /home/oem/jhj/affective-computing/ece6081-affective-computing/results/predictions/m0_seed42.csv
+--- m0 끝 19:34:41 걸린 시간 6s
+=== tables 시작 19:34:41
+model         condition macro_f1 (mean ± SD) baseline_fp n/N (%) amusement_fp n/N (%) stress_miss n/N (%)
+   M0               eda        0.644 ± 0.215    42 / 282 (14.9%)      16 / 79 (20.3%)    72 / 152 (47.4%)
+   M0               bvp        0.728 ± 0.132    64 / 282 (22.7%)      29 / 79 (36.7%)    34 / 152 (22.4%)
+   M0    feature_fusion        0.782 ± 0.158    43 / 282 (15.2%)      24 / 79 (30.4%)    30 / 152 (19.7%)
+   M0 prediction_fusion        0.782 ± 0.149    41 / 282 (14.5%)      22 / 79 (27.8%)    34 / 152 (22.4%)
+   M1               eda        0.608 ± 0.299   109 / 282 (38.7%)      35 / 79 (44.3%)    34 / 152 (22.4%)
+   M1               bvp        0.833 ± 0.100    33 / 282 (11.7%)      15 / 79 (19.0%)    25 / 152 (16.4%)
+   M1    feature_fusion        0.826 ± 0.182    55 / 282 (19.5%)      17 / 79 (21.5%)     11 / 152 (7.2%)
+   M1 prediction_fusion        0.810 ± 0.175    40 / 282 (14.2%)      18 / 79 (22.8%)    23 / 152 (15.1%)
+   M2               eda        0.526 ± 0.312   109 / 282 (38.7%)      33 / 79 (41.8%)    66 / 152 (43.4%)
+   M2               bvp        0.830 ± 0.132    46 / 282 (16.3%)      20 / 79 (25.3%)     14 / 152 (9.2%)
+   M2    feature_fusion        0.743 ± 0.167    53 / 282 (18.8%)      23 / 79 (29.1%)    35 / 152 (23.0%)
+   M2 prediction_fusion        0.763 ± 0.174    49 / 282 (17.4%)      22 / 79 (27.8%)    32 / 152 (21.1%)
+                            eda            bvp                feature_fusion            prediction_fusion  error_overlap
+subject                                                                                                                 
+S2                        0.771            0.9                          0.81                        0.928            0.0
+S3                        0.539          0.723                          0.81                        0.752            0.2
+S4                         0.96           0.96                         0.871                          1.0            0.0
+S5                        0.175          0.804                         0.633                        0.718          0.231
+S6                        0.277          0.897                          0.37                        0.569          0.091
+S7                        0.054          0.964                         0.732                        0.669           0.03
+S8                        0.386          0.934                         0.892                        0.966          0.071
+S9                         0.88          0.759                         0.692                        0.759          0.143
+S10                         1.0          0.539                         0.657                        0.712            0.0
+S11                       0.323            1.0                         0.849                        0.767            0.0
+S13                        0.45          0.682                         0.542                        0.417          0.364
+S14                       0.417          0.844                         0.966                        0.964            0.0
+S15                       0.453          0.663                          0.63                        0.557            0.2
+S16                       0.963          0.897                           1.0                        0.963            0.0
+S17                       0.239          0.878                         0.685                        0.712          0.167
+mean ± SD         0.526 ± 0.312  0.830 ± 0.132                 0.743 ± 0.167                0.763 ± 0.174  0.100 ± 0.113
+improved / worse              —              —  vs EDA 12 / 3, vs BVP 4 / 11  vs EDA 11 / 3, vs BVP 7 / 7              —
+model                        gain  n_subjects  spearman_rho  p_value
+   m2    feature_fusion_minus_eda          15         0.113    0.689
+   m2    feature_fusion_minus_bvp          15        -0.308    0.264
+   m2 prediction_fusion_minus_eda          15         0.026    0.927
+   m2 prediction_fusion_minus_bvp          15        -0.504    0.055
+--- tables 끝 19:34:42 걸린 시간 1s
+=== tables_rq1 시작 19:34:42
+missing m1_seed42.csv (skip)
+missing m2_seed42.csv (skip)
+model         condition macro_f1 (mean ± SD) baseline_fp n/N (%) amusement_fp n/N (%) stress_miss n/N (%)
+   M0               eda        0.644 ± 0.215    42 / 282 (14.9%)      16 / 79 (20.3%)    72 / 152 (47.4%)
+   M0               bvp        0.728 ± 0.132    64 / 282 (22.7%)      29 / 79 (36.7%)    34 / 152 (22.4%)
+   M0    feature_fusion        0.782 ± 0.158    43 / 282 (15.2%)      24 / 79 (30.4%)    30 / 152 (19.7%)
+   M0 prediction_fusion        0.782 ± 0.149    41 / 282 (14.5%)      22 / 79 (27.8%)    34 / 152 (22.4%)
+                            eda            bvp                feature_fusion             prediction_fusion  error_overlap
+subject                                                                                                                  
+S2                        0.637          0.869                         0.825                         0.864            0.0
+S3                        0.723          0.746                         0.839                         0.694          0.071
+S4                        0.918          0.881                         0.918                          0.96           0.25
+S5                        0.889          0.633                         0.746                         0.746          0.071
+S6                        0.966          0.704                         0.871                         0.901          0.111
+S7                        0.222          0.513                         0.307                         0.417           0.68
+S8                        0.703          0.898                         0.806                         0.892          0.111
+S9                        0.418          0.768                         0.782                         0.782           0.25
+S10                       0.757          0.471                         0.626                         0.603          0.353
+S11                       0.767          0.898                         0.934                         0.937            0.0
+S13                       0.482          0.603                         0.682                         0.627           0.16
+S14                       0.417          0.762                         0.806                         0.806          0.214
+S15                       0.621          0.713                         0.792                         0.792            0.2
+S16                        0.73          0.696                         0.866                         0.773            0.0
+S17                       0.407          0.767                         0.937                         0.934            0.0
+mean ± SD         0.644 ± 0.215  0.728 ± 0.132                 0.782 ± 0.158                 0.782 ± 0.149  0.165 ± 0.179
+improved / worse              —              —  vs EDA 11 / 3, vs BVP 12 / 3  vs EDA 11 / 4, vs BVP 11 / 4              —
+model                        gain  n_subjects  spearman_rho  p_value
+   m0    feature_fusion_minus_eda          15        -0.229    0.411
+   m0    feature_fusion_minus_bvp          15        -0.334    0.223
+   m0 prediction_fusion_minus_eda          15        -0.058    0.838
+   m0 prediction_fusion_minus_bvp          15        -0.096    0.734
+--- tables_rq1 끝 19:34:44 걸린 시간 2s
+=== rq2 시작 19:34:44
+[rq2 m0_seed42] S2 done
+[rq2 m0_seed42] S3 done
+[rq2 m0_seed42] S4 done
+[rq2 m0_seed42] S5 done
+[rq2 m0_seed42] S6 done
+[rq2 m0_seed42] S7 done
+[rq2 m0_seed42] S8 done
+[rq2 m0_seed42] S9 done
+[rq2 m0_seed42] S10 done
+[rq2 m0_seed42] S11 done
+[rq2 m0_seed42] S13 done
+[rq2 m0_seed42] S14 done
+[rq2 m0_seed42] S15 done
+[rq2 m0_seed42] S16 done
+[rq2 m0_seed42] S17 done
+noise: gaussian, seed 2026, applied to raw test BVP only, no retraining
+                           clean weak (SNR = 10 dB) strong (SNR = 0 dB)
+condition                                                              
+eda                0.644 ± 0.215      0.644 ± 0.215       0.644 ± 0.215
+bvp                0.728 ± 0.132      0.590 ± 0.195       0.231 ± 0.011
+feature_fusion     0.782 ± 0.158      0.637 ± 0.192       0.311 ± 0.095
+prediction_fusion  0.782 ± 0.149      0.641 ± 0.191       0.309 ± 0.080
+--- rq2 끝 19:34:47 걸린 시간 3s
+=== rq3 시작 19:34:47
+[rq3 m0_seed42] S2: w*=0.4  F1(0.5)=0.864  F1(w*)=0.869
+[rq3 m0_seed42] S3: w*=0.6  F1(0.5)=0.694  F1(w*)=0.723
+[rq3 m0_seed42] S4: w*=0.4  F1(0.5)=0.960  F1(w*)=0.917
+[rq3 m0_seed42] S5: w*=0.7  F1(0.5)=0.746  F1(w*)=0.833
+[rq3 m0_seed42] S6: w*=0.6  F1(0.5)=0.901  F1(w*)=0.901
+[rq3 m0_seed42] S7: w*=0.6  F1(0.5)=0.417  F1(w*)=0.307
+[rq3 m0_seed42] S8: w*=0.6  F1(0.5)=0.892  F1(w*)=0.850
+[rq3 m0_seed42] S9: w*=0.5  F1(0.5)=0.782  F1(w*)=0.782
+[rq3 m0_seed42] S10: w*=0.5  F1(0.5)=0.603  F1(w*)=0.603
+[rq3 m0_seed42] S11: w*=0.4  F1(0.5)=0.937  F1(w*)=0.934
+[rq3 m0_seed42] S13: w*=0.5  F1(0.5)=0.627  F1(w*)=0.627
+[rq3 m0_seed42] S14: w*=0.2  F1(0.5)=0.806  F1(w*)=0.819
+[rq3 m0_seed42] S15: w*=0.5  F1(0.5)=0.792  F1(w*)=0.792
+[rq3 m0_seed42] S16: w*=0.5  F1(0.5)=0.773  F1(w*)=0.773
+[rq3 m0_seed42] S17: w*=0.1  F1(0.5)=0.934  F1(w*)=0.821
+                               w_star       f1_equal       f1_wstar
+subject                                                            
+S2                                0.4          0.864          0.869
+S3                                0.6          0.694          0.723
+S4                                0.4           0.96          0.918
+S5                                0.7          0.746          0.833
+S6                                0.6          0.901          0.901
+S7                                0.6          0.417          0.307
+S8                                0.6          0.892           0.85
+S9                                0.5          0.782          0.782
+S10                               0.5          0.603          0.603
+S11                               0.4          0.937          0.934
+S13                               0.5          0.627          0.627
+S14                               0.2          0.806          0.819
+S15                               0.5          0.792          0.792
+S16                               0.5          0.773          0.773
+S17                               0.1          0.934          0.821
+mean ± SD               0.473 ± 0.158  0.782 ± 0.149  0.770 ± 0.160
+improved / worse / tie              —              —      4 / 5 / 6
+--- rq3 끝 19:35:01 걸린 시간 14s
+=== m0_seed43_bs 시작 19:35:01
+[m0_seed43_boot] fold  1/15 test=S2 train_windows=483 test_windows=33
+[m0_seed43_boot] fold  2/15 test=S3 train_windows=482 test_windows=33
+[m0_seed43_boot] fold  3/15 test=S4 train_windows=485 test_windows=33
+[m0_seed43_boot] fold  4/15 test=S5 train_windows=479 test_windows=33
+[m0_seed43_boot] fold  5/15 test=S6 train_windows=476 test_windows=34
+[m0_seed43_boot] fold  6/15 test=S7 train_windows=479 test_windows=35
+[m0_seed43_boot] fold  7/15 test=S8 train_windows=481 test_windows=35
+[m0_seed43_boot] fold  8/15 test=S9 train_windows=487 test_windows=32
+[m0_seed43_boot] fold  9/15 test=S10 train_windows=476 test_windows=35
+[m0_seed43_boot] fold 10/15 test=S11 train_windows=478 test_windows=35
+[m0_seed43_boot] fold 11/15 test=S13 train_windows=484 test_windows=35
+[m0_seed43_boot] fold 12/15 test=S14 train_windows=477 test_windows=35
+[m0_seed43_boot] fold 13/15 test=S15 train_windows=472 test_windows=36
+[m0_seed43_boot] fold 14/15 test=S16 train_windows=478 test_windows=34
+[m0_seed43_boot] fold 15/15 test=S17 train_windows=481 test_windows=35
+model            run         condition  macro_f1_mean  macro_f1_sd  n_subjects
+   m0 m0_seed43_boot               eda       0.662551     0.216475          15
+   m0 m0_seed43_boot               bvp       0.707982     0.147409          15
+   m0 m0_seed43_boot    feature_fusion       0.751392     0.178465          15
+   m0 m0_seed43_boot prediction_fusion       0.778376     0.140143          15
+done in 3s -> /home/oem/jhj/affective-computing/ece6081-affective-computing/results/baseline_m0/predictions/m0_seed43_boot.csv
+--- m0_seed43_bs 끝 19:35:05 걸린 시간 4s
+=== rq4 시작 19:35:05
+members: m0_seed42 and m0_seed43_boot
+                       config macro_f1 (mean ± SD) member disagreement EDA+BVP better / worse (subjects)
+                       EDA #1        0.644 ± 0.215                   —                            11 / 4
+                       EDA #2        0.663 ± 0.216                   —                            10 / 5
+                    EDA + EDA        0.657 ± 0.210               0.024                            11 / 4
+                       BVP #1        0.728 ± 0.132                   —                            11 / 4
+                       BVP #2        0.708 ± 0.147                   —                            13 / 2
+                    BVP + BVP        0.707 ± 0.148               0.071                            12 / 3
+EDA + BVP (prediction fusion)        0.782 ± 0.149               0.340                                 —
+              EDA #1 + BVP #2        0.785 ± 0.145               0.332                             3 / 5
+              EDA #2 + BVP #1        0.786 ± 0.156               0.337                             3 / 5
+--- rq4 끝 19:35:07 걸린 시간 2s
+=== M0_PROVIDED_DONE
