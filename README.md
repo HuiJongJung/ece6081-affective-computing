@@ -82,7 +82,6 @@ python scripts/run_common.py --model m0 --seed 43 --bootstrap --results-dir resu
 python scripts/run_rq4.py --model m0 --results-dir results/baseline_m0 --set rq4.bootstrap=true
 
 python scripts/make_submission_csv.py             # 제출 CSV 01~06 -> results/submission/
-python scripts/make_result_deck.py                # 결과 덱 docs/experiment_results.pptx (M0 vs M2, RQ별 답)
 ```
 
 RQ4의 교차 신호 쌍 `EDA #1 + BVP #2`, `EDA #2 + BVP #1`과 RQ1 상관 분석(`results/scores/rq1_overlap_vs_gain.csv`)은
