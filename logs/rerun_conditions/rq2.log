@@ -1,0 +1,22 @@
+[rq2 m2_seed42] S2 done
+[rq2 m2_seed42] S3 done
+[rq2 m2_seed42] S4 done
+[rq2 m2_seed42] S5 done
+[rq2 m2_seed42] S6 done
+[rq2 m2_seed42] S7 done
+[rq2 m2_seed42] S8 done
+[rq2 m2_seed42] S9 done
+[rq2 m2_seed42] S10 done
+[rq2 m2_seed42] S11 done
+[rq2 m2_seed42] S13 done
+[rq2 m2_seed42] S14 done
+[rq2 m2_seed42] S15 done
+[rq2 m2_seed42] S16 done
+[rq2 m2_seed42] S17 done
+noise: gaussian, seed 2026, applied to raw test BVP only, no retraining
+                           clean weak (SNR = 10 dB) strong (SNR = 0 dB)
+condition                                                              
+eda                0.526 ± 0.312      0.526 ± 0.312       0.526 ± 0.312
+bvp                0.830 ± 0.132      0.513 ± 0.212       0.340 ± 0.122
+feature_fusion     0.743 ± 0.167      0.433 ± 0.206       0.311 ± 0.147
+prediction_fusion  0.763 ± 0.174      0.503 ± 0.160       0.354 ± 0.143

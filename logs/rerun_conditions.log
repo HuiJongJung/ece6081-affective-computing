@@ -1,0 +1,17 @@
+=== commit 7b2de04 Restrict M2 pre-training crops to single-condition Baseline, Stress and Amusement segments
+=== make_windows 시작 17:18:26 : scripts/make_windows.py
+--- make_windows 끝 17:24:39 rc=0 걸린 시간 373s
+window diff vs committed:
+=== m2 시작 17:24:39 : scripts/run_common.py --model m2
+--- m2 끝 17:36:48 rc=0 걸린 시간 729s
+=== tables 시작 17:36:48 : scripts/make_tables.py
+--- tables 끝 17:36:50 rc=0 걸린 시간 2s
+=== rq2 시작 17:36:50 : scripts/run_rq2.py
+--- rq2 끝 17:36:54 rc=0 걸린 시간 4s
+=== rq3 시작 17:36:54 : scripts/run_rq3.py
+--- rq3 끝 17:56:05 rc=0 걸린 시간 1151s
+=== m2_seed43 시작 17:56:05 : scripts/run_common.py --model m2 --seed 43
+--- m2_seed43 끝 18:08:06 rc=0 걸린 시간 721s
+=== rq4 시작 18:08:06 : scripts/run_rq4.py
+--- rq4 끝 18:08:08 rc=0 걸린 시간 2s
+=== RERUN_DONE 18:08:08
