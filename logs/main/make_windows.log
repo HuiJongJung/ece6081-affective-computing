@@ -1,0 +1,35 @@
+S2: kept 33 windows, excluded 69
+S3: kept 33 windows, excluded 76
+S4: kept 33 windows, excluded 75
+S5: kept 33 windows, excluded 72
+S6: kept 34 windows, excluded 84
+S7: kept 35 windows, excluded 53
+S8: kept 35 windows, excluded 57
+S9: kept 32 windows, excluded 56
+S10: kept 35 windows, excluded 57
+S11: kept 35 windows, excluded 53
+S13: kept 35 windows, excluded 58
+S14: kept 35 windows, excluded 58
+S15: kept 36 windows, excluded 52
+S16: kept 34 windows, excluded 60
+S17: kept 35 windows, excluded 64
+         amusement  baseline  stress  incomplete_tail  label_transition  other_label_0  other_label_4
+subject                                                                                              
+S2               5        18      10                1                14             44             10
+S3               5        18      10                1                16             47             12
+S4               5        19       9                1                15             47             12
+S5               5        19       9                1                16             44             11
+S6               5        19      10                1                15             58             10
+S7               6        19      10                1                13             27             12
+S8               5        19      11                1                15             29             12
+S9               5        18       9                1                16             28             11
+S10              5        19      11                1                15             29             12
+S11              5        19      11                1                14             27             11
+S13              6        19      10                1                14             32             11
+S14              6        19      10                1                14             31             12
+S15              6        19      11                1                14             26             11
+S16              5        19      10                1                16             31             12
+S17              5        19      11                1                16             36             11
+total           79       282     152               15               223            536            170
+
+windows.npz: 513 windows -> /home/oem/jhj/affective-computing/ece6081-affective-computing/data/processed

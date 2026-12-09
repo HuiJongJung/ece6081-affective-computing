@@ -1,0 +1,21 @@
+[m0_seed42] fold  1/15 test=S2 train_windows=480 test_windows=33
+[m0_seed42] fold  2/15 test=S3 train_windows=480 test_windows=33
+[m0_seed42] fold  3/15 test=S4 train_windows=480 test_windows=33
+[m0_seed42] fold  4/15 test=S5 train_windows=480 test_windows=33
+[m0_seed42] fold  5/15 test=S6 train_windows=479 test_windows=34
+[m0_seed42] fold  6/15 test=S7 train_windows=478 test_windows=35
+[m0_seed42] fold  7/15 test=S8 train_windows=478 test_windows=35
+[m0_seed42] fold  8/15 test=S9 train_windows=481 test_windows=32
+[m0_seed42] fold  9/15 test=S10 train_windows=478 test_windows=35
+[m0_seed42] fold 10/15 test=S11 train_windows=478 test_windows=35
+[m0_seed42] fold 11/15 test=S13 train_windows=478 test_windows=35
+[m0_seed42] fold 12/15 test=S14 train_windows=478 test_windows=35
+[m0_seed42] fold 13/15 test=S15 train_windows=477 test_windows=36
+[m0_seed42] fold 14/15 test=S16 train_windows=479 test_windows=34
+[m0_seed42] fold 15/15 test=S17 train_windows=478 test_windows=35
+model       run         condition  macro_f1_mean  macro_f1_sd  n_subjects
+   m0 m0_seed42               eda       0.741639     0.164977          15
+   m0 m0_seed42               bvp       0.878048     0.097334          15
+   m0 m0_seed42    feature_fusion       0.869672     0.117166          15
+   m0 m0_seed42 prediction_fusion       0.873238     0.099182          15
+done in 9s -> /home/oem/jhj/affective-computing/ece6081-affective-computing/results/predictions/m0_seed42.csv

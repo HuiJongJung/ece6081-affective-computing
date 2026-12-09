@@ -9,6 +9,7 @@ Outputs
   results/scores/error_table_per_subject.csv   same, per participant
   results/tables/table1_common.csv             results table 1
   results/tables/table2_rq1.csv                results table 2 (RQ1)
+  results/scores/rq1_overlap_vs_gain.csv       RQ1: Spearman correlation of error overlap and fusion gain (15 participants)
 """
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
+from scipy.stats import spearmanr
 
 from src.eval.loso import run_name
 from src.eval.metrics import (error_overlap, error_table, fusion_diff, improved_worse, subject_scores,
@@ -94,6 +96,19 @@ def main():
                                       "—"]
     table2.to_csv(res / "tables" / "table2_rq1.csv")
     print(table2.to_string())
+
+    # RQ1: does a lower EDA/BVP error overlap go with a larger fusion gain? (planned: 15-participant scatter)
+    rows = []
+    ok = t2.error_overlap.notna()
+    for fusion in ("feature_fusion", "prediction_fusion"):
+        for single in ("eda", "bvp"):
+            gain = t2[fusion] - t2[single]
+            r = spearmanr(t2.error_overlap[ok], gain[ok])
+            rows.append(dict(model=cfg["rq1"]["model"], gain=f"{fusion}_minus_{single}", n_subjects=int(ok.sum()),
+                             spearman_rho=r.statistic, p_value=r.pvalue))
+    corr = pd.DataFrame(rows)
+    corr.to_csv(res / "scores" / "rq1_overlap_vs_gain.csv", index=False)
+    print(corr.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

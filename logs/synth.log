@@ -1,0 +1,118 @@
+=== scripts/make_synthetic_wesad.py 15:31:03
+synthetic WESAD -> /home/oem/jhj/affective-computing/ece6081-affective-computing/data/synthetic/raw/WESAD
+--- 0s
+=== scripts/make_windows.py --raw-dir data/synthetic/raw/WESAD --processed-dir data/synthetic/processed --results-dir results/synthetic --models-dir outputs/synthetic/models 15:31:03
+S2: kept 34 windows, excluded 18
+S3: kept 34 windows, excluded 18
+S4: kept 34 windows, excluded 18
+S5: kept 34 windows, excluded 18
+S6: kept 34 windows, excluded 18
+S7: kept 34 windows, excluded 18
+S8: kept 34 windows, excluded 18
+S9: kept 34 windows, excluded 18
+S10: kept 34 windows, excluded 18
+S11: kept 34 windows, excluded 18
+S13: kept 34 windows, excluded 18
+S14: kept 34 windows, excluded 18
+S15: kept 34 windows, excluded 18
+S16: kept 34 windows, excluded 18
+S17: kept 34 windows, excluded 18
+         amusement  baseline  stress  incomplete_tail  label_transition  other_label_0  other_label_4
+subject                                                                                              
+S2               6        19       9                1                 5              7              5
+S3               6        19       9                1                 5              7              5
+S4               6        19       9                1                 5              7              5
+S5               6        19       9                1                 5              7              5
+S6               6        19       9                1                 5              7              5
+S7               6        19       9                1                 5              7              5
+S8               6        19       9                1                 5              7              5
+S9               6        19       9                1                 5              7              5
+S10              6        19       9                1                 5              7              5
+S11              6        19       9                1                 5              7              5
+S13              6        19       9                1                 5              7              5
+S14              6        19       9                1                 5              7              5
+S15              6        19       9                1                 5              7              5
+S16              6        19       9                1                 5              7              5
+S17              6        19       9                1                 5              7              5
+total           90       285     135               15                75            105             75
+
+windows.npz: 510 windows -> /home/oem/jhj/affective-computing/ece6081-affective-computing/data/synthetic/processed
+--- 3s
+=== scripts/run_common.py --model m0 --raw-dir data/synthetic/raw/WESAD --processed-dir data/synthetic/processed --results-dir results/synthetic --models-dir outputs/synthetic/models 15:31:06
+[m0_seed42] fold  1/15 test=S2 train_windows=476 test_windows=34
+[m0_seed42] fold  2/15 test=S3 train_windows=476 test_windows=34
+[m0_seed42] fold  3/15 test=S4 train_windows=476 test_windows=34
+[m0_seed42] fold  4/15 test=S5 train_windows=476 test_windows=34
+[m0_seed42] fold  5/15 test=S6 train_windows=476 test_windows=34
+[m0_seed42] fold  6/15 test=S7 train_windows=476 test_windows=34
+[m0_seed42] fold  7/15 test=S8 train_windows=476 test_windows=34
+[m0_seed42] fold  8/15 test=S9 train_windows=476 test_windows=34
+[m0_seed42] fold  9/15 test=S10 train_windows=476 test_windows=34
+[m0_seed42] fold 10/15 test=S11 train_windows=476 test_windows=34
+[m0_seed42] fold 11/15 test=S13 train_windows=476 test_windows=34
+[m0_seed42] fold 12/15 test=S14 train_windows=476 test_windows=34
+[m0_seed42] fold 13/15 test=S15 train_windows=476 test_windows=34
+[m0_seed42] fold 14/15 test=S16 train_windows=476 test_windows=34
+[m0_seed42] fold 15/15 test=S17 train_windows=476 test_windows=34
+model       run         condition  macro_f1_mean  macro_f1_sd  n_subjects
+   m0 m0_seed42               eda       0.722233     0.192239          15
+   m0 m0_seed42               bvp       0.505304     0.275173          15
+   m0 m0_seed42    feature_fusion       0.752645     0.173265          15
+   m0 m0_seed42 prediction_fusion       0.765919     0.126591          15
+done in 5s -> /home/oem/jhj/affective-computing/ece6081-affective-computing/results/synthetic/predictions/m0_seed42.csv
+--- 6s
+=== scripts/run_common.py --model m2 --raw-dir data/synthetic/raw/WESAD --processed-dir data/synthetic/processed --results-dir results/synthetic --models-dir outputs/synthetic/models --set m1.epochs=2 m2.pretrain.epochs=1 m2.pretrain.crops_per_subject=16 m2.head.epochs=10 15:31:12
+[m2_seed42] fold  1/15 test=S2 train_windows=476 test_windows=34
+[m2_seed42] fold  2/15 test=S3 train_windows=476 test_windows=34
+[m2_seed42] fold  3/15 test=S4 train_windows=476 test_windows=34
+[m2_seed42] fold  4/15 test=S5 train_windows=476 test_windows=34
+[m2_seed42] fold  5/15 test=S6 train_windows=476 test_windows=34
+[m2_seed42] fold  6/15 test=S7 train_windows=476 test_windows=34
+[m2_seed42] fold  7/15 test=S8 train_windows=476 test_windows=34
+[m2_seed42] fold  8/15 test=S9 train_windows=476 test_windows=34
+[m2_seed42] fold  9/15 test=S10 train_windows=476 test_windows=34
+[m2_seed42] fold 10/15 test=S11 train_windows=476 test_windows=34
+[m2_seed42] fold 11/15 test=S13 train_windows=476 test_windows=34
+[m2_seed42] fold 12/15 test=S14 train_windows=476 test_windows=34
+[m2_seed42] fold 13/15 test=S15 train_windows=476 test_windows=34
+[m2_seed42] fold 14/15 test=S16 train_windows=476 test_windows=34
+[m2_seed42] fold 15/15 test=S17 train_windows=476 test_windows=34
+model       run         condition  macro_f1_mean  macro_f1_sd  n_subjects
+   m2 m2_seed42               eda       0.427363     0.231307          15
+   m2 m2_seed42               bvp       0.473021     0.247842          15
+   m2 m2_seed42    feature_fusion       0.499651     0.254130          15
+   m2 m2_seed42 prediction_fusion       0.582855     0.249802          15
+done in 8s -> /home/oem/jhj/affective-computing/ece6081-affective-computing/results/synthetic/predictions/m2_seed42.csv
+--- 10s
+=== scripts/make_tables.py --raw-dir data/synthetic/raw/WESAD --processed-dir data/synthetic/processed --results-dir results/synthetic --models-dir outputs/synthetic/models 15:31:22
+missing m1_seed42.csv (skip)
+model         condition macro_f1 (mean ± SD) baseline_fp n/N (%) amusement_fp n/N (%) stress_miss n/N (%)
+   M0               eda        0.722 ± 0.192    49 / 285 (17.2%)      34 / 90 (37.8%)    30 / 135 (22.2%)
+   M0               bvp        0.505 ± 0.275    95 / 285 (33.3%)      44 / 90 (48.9%)    50 / 135 (37.0%)
+   M0    feature_fusion        0.753 ± 0.173    39 / 285 (13.7%)      36 / 90 (40.0%)    28 / 135 (20.7%)
+   M0 prediction_fusion        0.766 ± 0.127    37 / 285 (13.0%)      31 / 90 (34.4%)    29 / 135 (21.5%)
+   M2               eda        0.427 ± 0.231   154 / 285 (54.0%)      52 / 90 (57.8%)    48 / 135 (35.6%)
+   M2               bvp        0.473 ± 0.248   106 / 285 (37.2%)      42 / 90 (46.7%)    55 / 135 (40.7%)
+   M2    feature_fusion        0.500 ± 0.254   104 / 285 (36.5%)      45 / 90 (50.0%)    48 / 135 (35.6%)
+   M2 prediction_fusion        0.583 ± 0.250    84 / 285 (29.5%)      39 / 90 (43.3%)    44 / 135 (32.6%)
+                            eda            bvp              feature_fusion            prediction_fusion  error_overlap
+subject                                                                                                               
+S2                          0.5          0.424                       0.872                        0.696            0.0
+S3                        0.424          0.209                       0.531                        0.762            0.0
+S4                        0.918          0.961                       0.531                          1.0            0.0
+S5                        0.696          0.531                       0.531                        0.531          0.556
+S6                        0.696          0.209                       0.897                          1.0            0.0
+S7                        0.587          0.209                       0.209                        0.369           0.56
+S8                         0.15          0.424                       0.424                        0.595          0.088
+S9                        0.309          0.404                       0.424                        0.393          0.308
+S10                       0.209           0.82                       0.587                        0.587            0.0
+S11                       0.369          0.669                       0.253                        0.437          0.333
+S13                       0.209          0.696                       0.209                        0.209            0.4
+S14                       0.209          0.696                       0.209                        0.724            0.0
+S15                        0.62          0.209                       0.836                        0.807            0.0
+S16                       0.261          0.424                       0.773                        0.424          0.409
+S17                       0.253          0.209                       0.209                        0.209           0.96
+mean ± SD         0.427 ± 0.231  0.473 ± 0.248               0.500 ± 0.254                0.583 ± 0.250  0.241 ± 0.294
+improved / worse              —              —  vs EDA 8 / 5, vs BVP 6 / 5  vs EDA 11 / 3, vs BVP 8 / 4              —
+--- 2s
+=== SYNTH_DONE 15:31:24

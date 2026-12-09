@@ -14,6 +14,9 @@ results/synthetic/
 # Trained fold models
 outputs/
 *.log
+# Logs of the real experiment run are kept
+!logs/*.log
+!logs/main/*.log
 
 # Python
 __pycache__/

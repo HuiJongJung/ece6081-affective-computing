@@ -3,6 +3,8 @@
 Every configuration uses two models of the same type and budget on the same windows:
   EDA+EDA = EDA #1 + EDA #2,  BVP+BVP = BVP #1 + BVP #2,  EDA+BVP = EDA #1 + BVP #1 (= prediction fusion).
 #1 is the common run (evaluation.seed); #2 is a second run with rq4.second_seed (and bootstrap if set).
+EDA #1 + BVP #2 and EDA #2 + BVP #1 also combine the two signals but take the members from two runs,
+so for M2 they use two JEPA pre-trainings, the same as EDA+EDA and BVP+BVP.
 Members are never selected using the evaluation results.
 
   python scripts/run_common.py --model m2 --seed 43 [--bootstrap]
@@ -55,6 +57,10 @@ def main():
         "EDA #1": ["eda_1"], "EDA #2": ["eda_2"], "EDA + EDA": ["eda_1", "eda_2"],
         "BVP #1": ["bvp_1"], "BVP #2": ["bvp_2"], "BVP + BVP": ["bvp_1", "bvp_2"],
         "EDA + BVP (prediction fusion)": ["eda_1", "bvp_1"],
+        # Same EDA/BVP members taken from two different runs. For M2 one JEPA pre-training trains both
+        # encoders, so EDA #1 + BVP #1 share one pre-training; these pairs use two, like EDA+EDA and BVP+BVP.
+        "EDA #1 + BVP #2": ["eda_1", "bvp_2"],
+        "EDA #2 + BVP #1": ["eda_2", "bvp_1"],
     }
     per_subject = []
     for sid, g in m.groupby("subject", sort=False):

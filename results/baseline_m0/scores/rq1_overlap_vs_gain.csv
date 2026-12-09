@@ -1,0 +1,5 @@
+model,gain,n_subjects,spearman_rho,p_value
+m0,feature_fusion_minus_eda,14,-0.6169815931692186,0.01875243685146776
+m0,feature_fusion_minus_bvp,14,-0.27649793720199123,0.33859701815334775
+m0,prediction_fusion_minus_eda,14,-0.5234320375262324,0.05474703468653851
+m0,prediction_fusion_minus_bvp,14,-0.18619014319650215,0.5239169948376285

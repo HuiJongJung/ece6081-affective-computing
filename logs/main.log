@@ -1,0 +1,19 @@
+=== make_windows 시작 15:32:24 : scripts/make_windows.py
+--- make_windows 끝 15:34:39 rc=0 걸린 시간 135s
+=== m0 시작 15:34:39 : scripts/run_common.py --model m0
+--- m0 끝 15:34:53 rc=0 걸린 시간 14s
+=== m1 시작 15:34:53 : scripts/run_common.py --model m1
+--- m1 끝 15:36:22 rc=0 걸린 시간 89s
+=== m2 시작 15:36:22 : scripts/run_common.py --model m2
+--- m2 끝 15:45:13 rc=0 걸린 시간 531s
+=== tables 시작 15:45:13 : scripts/make_tables.py
+--- tables 끝 15:45:14 rc=0 걸린 시간 1s
+=== rq2 시작 15:45:14 : scripts/run_rq2.py
+--- rq2 끝 15:45:18 rc=0 걸린 시간 4s
+=== rq3 시작 15:45:18 : scripts/run_rq3.py
+--- rq3 끝 16:01:50 rc=0 걸린 시간 992s
+=== m2_seed43 시작 16:01:50 : scripts/run_common.py --model m2 --seed 43
+--- m2_seed43 끝 16:11:53 rc=0 걸린 시간 603s
+=== rq4 시작 16:11:53 : scripts/run_rq4.py
+--- rq4 끝 16:11:54 rc=0 걸린 시간 1s
+=== MAIN_DONE 16:11:54
