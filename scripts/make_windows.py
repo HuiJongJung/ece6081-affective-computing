@@ -2,7 +2,7 @@
 
 Outputs
   data/processed/windows.npz              EDA (N,240), BVP (N,3840), labels, subject, window_id
-  data/processed/continuous/<S>.npz       whole wrist recording (label-free, for JEPA pre-training)
+  data/processed/continuous/<S>.npz       whole wrist recording + condition per EDA sample (JEPA pre-training)
   results/windows/window_log.csv          every candidate window with keep / exclude reason
   results/windows/window_summary.csv      per-subject counts by original condition and exclusion reason
 """
@@ -31,7 +31,7 @@ def main():
     for sid in cfg["data"]["subjects"]:
         eda, bvp, label = load_subject(raw, sid)
         kept, log = window_subject(sid, eda, bvp, label, cfg)
-        save_continuous(out, sid, eda, bvp, fs_e, fs_b)
+        save_continuous(out, sid, eda, bvp, label, fs_e, fs_b, cfg["data"]["label_fs"])
         kept_all += kept
         log_all += log
         print(f"{sid}: kept {len(kept)} windows, excluded {sum(r['status'] == 'excluded' for r in log)}")

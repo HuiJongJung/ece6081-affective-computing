@@ -71,19 +71,44 @@ class CrossModalJEPA(nn.Module):
                 tb.copy_(b)
 
 
-class CropSampler:
-    """Random aligned 60 s EDA/BVP crops from the training subjects' whole recordings (label-free)."""
+def valid_starts(label4: np.ndarray, allowed: set, length: int) -> np.ndarray:
+    """Start indices of crops that lie entirely inside one run of a single allowed condition."""
+    out = []
+    edges = np.flatnonzero(np.diff(label4)) + 1
+    for a, b in zip(np.r_[0, edges], np.r_[edges, len(label4)]):
+        if int(label4[a]) in allowed and b - a >= length:
+            out.append(np.arange(a, b - length + 1))
+    return np.concatenate(out) if out else np.empty(0, dtype=int)
 
-    def __init__(self, processed_dir, subjects: list[str], n_per_subject: int, len_e: int = 240, ratio: int = 16):
+
+class CropSampler:
+    """Random aligned 60 s EDA/BVP crops from the training subjects' recordings (labels never used as targets).
+
+    allowed = None: anywhere in the recording; allowed = {1, 2, 3}: only inside a single condition segment
+    of Baseline / Stress / Amusement, the same segments the evaluation windows come from.
+    """
+
+    def __init__(self, processed_dir, subjects: list[str], n_per_subject: int, len_e: int = 240, ratio: int = 16,
+                 allowed: set | None = None):
         self.subjects = list(subjects)       # repeats allowed (bootstrap)
         self.signals = {s: load_continuous(processed_dir, s) for s in set(subjects)}
         self.n, self.len_e, self.ratio = n_per_subject, len_e, ratio
+        self.starts = {}
+        for s, (eda, _, label4) in self.signals.items():
+            if allowed is None:
+                self.starts[s] = np.arange(len(eda) - len_e + 1)
+            else:
+                if label4 is None:
+                    raise ValueError("continuous data has no labels; rerun scripts/make_windows.py")
+                self.starts[s] = valid_starts(label4, allowed, len_e)
 
     def sample(self, rng: np.random.Generator):
         xe, xb = [], []
         for s in self.subjects:
-            eda, bvp = self.signals[s]
-            starts = rng.integers(0, len(eda) - self.len_e + 1, size=self.n)
+            eda, bvp, _ = self.signals[s]
+            if len(self.starts[s]) == 0:
+                continue
+            starts = rng.choice(self.starts[s], size=self.n)
             xe.extend(eda[a: a + self.len_e] for a in starts)
             xb.extend(bvp[a * self.ratio: (a + self.len_e) * self.ratio] for a in starts)
         return np.stack(xe), np.stack(xb)
@@ -97,8 +122,15 @@ def pretrain(model: CrossModalJEPA, cfg: dict, norm: dict, ctx, windows=None) ->
     model.to(device)
     opt = torch.optim.AdamW([q for q in model.parameters() if q.requires_grad],
                             lr=p["lr"], weight_decay=p["weight_decay"])
-    sampler = (CropSampler(ctx.processed_dir, ctx.train_subjects, p["crops_per_subject"])
-               if p["source"] == "continuous" else None)
+    if p["source"] == "continuous":
+        sampler = CropSampler(ctx.processed_dir, ctx.train_subjects, p["crops_per_subject"])
+    elif p["source"] == "conditions":
+        sampler = CropSampler(ctx.processed_dir, ctx.train_subjects, p["crops_per_subject"],
+                              allowed={int(k) for k in cfg["labels"]["map"]})
+    elif p["source"] == "windows":
+        sampler = None
+    else:
+        raise ValueError(f"unknown pretrain source {p['source']}")
     for _ in range(p["epochs"]):
         xe, xb = sampler.sample(rng) if sampler else windows
         xe, xb = norm["eda"].transform(xe), norm["bvp"].transform(xb)

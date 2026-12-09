@@ -101,13 +101,22 @@ def load_windows(processed_dir: str | Path) -> WindowData:
                       subject=d["subject"].astype(str), window_id=d["window_id"])
 
 
-def save_continuous(processed_dir: Path, sid: str, eda: np.ndarray, bvp: np.ndarray, fs_e: int, fs_b: int):
-    """Whole wrist recording (label-free), used only for JEPA pre-training on training subjects."""
-    n = int(min(len(eda) / fs_e, len(bvp) / fs_b) * fs_e)   # whole seconds aligned to EDA samples
+def save_continuous(processed_dir: Path, sid: str, eda: np.ndarray, bvp: np.ndarray, label: np.ndarray,
+                    fs_e: int, fs_b: int, fs_l: int):
+    """Whole wrist recording for JEPA pre-training on training subjects.
+
+    label4 holds the original condition per EDA sample (-1 if the condition changes inside that sample).
+    Pre-training uses it only to keep crops inside the three conditions, never as a training target.
+    """
+    n = int(min(len(eda) / fs_e, len(bvp) / fs_b, len(label) / fs_l) * fs_e)   # aligned to EDA samples
+    step = fs_l // fs_e
+    lab = label[: n * step].reshape(n, step)
+    label4 = np.where((lab == lab[:, :1]).all(axis=1), lab[:, 0], -1).astype(np.int8)
     np.savez_compressed(processed_dir / "continuous" / f"{sid}.npz",
-                        eda=eda[:n].astype(np.float32), bvp=bvp[: n * (fs_b // fs_e)].astype(np.float32))
+                        eda=eda[:n].astype(np.float32), bvp=bvp[: n * (fs_b // fs_e)].astype(np.float32),
+                        label4=label4)
 
 
 def load_continuous(processed_dir: str | Path, sid: str):
     d = np.load(Path(processed_dir) / "continuous" / f"{sid}.npz")
-    return d["eda"], d["bvp"]
+    return d["eda"], d["bvp"], (d["label4"] if "label4" in d.files else None)

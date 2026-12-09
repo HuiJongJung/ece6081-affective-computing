@@ -18,7 +18,8 @@ m1:
 
 m2:
   pretrain:
-    source: continuous        # continuous (사용) = 학습 참가자의 손목 기록 전체(세 조건 밖 구간 포함)에서 60초 무작위 crop, 라벨 미사용 / windows = 공통 구간만
+    source: conditions        # conditions (사용) = 학습 참가자 기록 중 Baseline·Stress·Amusement 단일 조건 구간 안에서만 60초 무작위 crop
+                              #   (조건 라벨은 구간 선택에만 쓰고 학습 목표로 쓰지 않음) / continuous = 기록 전체 / windows = 공통 구간만
     crops_per_subject: 256    # epoch마다 참가자당 crop 수
     epochs: 60
     batch_size: 64
